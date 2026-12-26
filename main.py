@@ -16,6 +16,10 @@ The Investor, 79 out of 100: Thirty pharmacies and a one-page sample, and a rule
 
 
 def main() -> None:
+    # Sealed gate is 1-1000 characters; fail loudly rather than
+    # writing an entry the judge would reject unread.
+    if not 1 <= len(ENTRY) <= 1000:
+        raise ValueError(f"entry is {len(ENTRY)} characters, outside 1-1000")
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8") as fh:
